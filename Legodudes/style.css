@@ -57,8 +57,140 @@ h3 {
     max-width: var(--maxwidth);
     background-color: var(--white);
     margin: 0 auto;
+    position: relative;
 }
 
 header {
     padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Blir brukt for stilsetting */
+#cart-button {
+    width: 70px;
+    background: transparent;
+    border: none;
+/* Må være relativ pga body fordi det er nærmest eks: til venstre for body, hvis venstre*/
+    position: relative;
+/* lager rundingen ved handlevogna */
+    div {
+        background: var(--red);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        color: var(--white);
+        /* Midstiller tallet */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* Tilhører position relative */
+        position: absolute;
+        top: -15px;
+        left: -12px;
+    }
+}
+
+/* Kategori linja altså city, ninjago etc etc */
+nav {
+    background: var(--red);
+    color: var(--white);
+    /* Stilsetter alle A-tags */
+    a {
+        display: inline-block;
+        padding: 1rem;
+        text-transform: uppercase;
+        color: var(--white);
+        text-decoration: none;
+        /* Psudoklasse som forteller noe om lenka */
+        &:hover{
+            background: var(--yellow);
+            color: var(--black);
+            box-shadow: inset 0 -5px 0 var(--black);
+        }
+    }
+}
+/* Ny selektor */
+main {
+    #product-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    gap: 1rem;
+    }
+
+    h2 {
+        width: 100%;
+        text-align: center;
+        text-transform: uppercase;
+    }
+    /* Endrer produkt kortene */
+    .product-card {
+        max-width: calc(33% - 2rem);
+        background: var(--black);
+        color: var(--white);
+        padding: 1rem;
+        box-sizing: border-box;
+        border-bottom: 1rem solid var(--green);
+        margin-bottom: 1rem;
+        
+
+        a {
+            color: var(--yellow);
+            text-decoration: none;
+
+        }
+
+        h3{
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin: 0;
+           margin-bottom: 5px;
+        }
+
+        button {
+            background: var(--green);
+            color: var(--white);
+            font-family: "rubik", sans-serif;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+        }
+        /* Bildet skal ikke bli noe større*/
+        img{
+            width: 100%;
+        }
+
+
+    }
+}
+
+/* Handlevogn */
+
+#cart {
+    width: 550px;
+    background: var(--black);
+    color: var(--white);
+    border-left: 0.5rem solid var(--green);
+    border-bottom: 0.5rem solid var(--green);
+    padding: 1rem;
+    /* Her legger vi tablene/cart */
+    position: absolute;
+    top: 73px;
+    right: 0;
+
+    /* tilhører shopscripts og vil fjerne tabellen/gjemme den*/
+    &.hidden {
+        visibility: hidden;
+    }
+
+    table {
+        width: 100%;
+        color: var(--white);
+    }
 }

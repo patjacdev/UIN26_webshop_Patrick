@@ -6,6 +6,7 @@
     <title>Index</title>
     <link rel="stylesheet" href="style.css" media="all">
     <script src="shopscript.js" defer></script>
+    <script src="legodudes.js"></script>
 </head>
 <body>
     
@@ -16,8 +17,34 @@
                     <img src="website_images/LD_logo.svg" alt="Legodudes"/>
                 </a>
             </h1>
+            <!-- Utradisjonell button -->
+            <button id="cart-button">
+            <!-- Bruker div her fordi semantikken for button ikke har noe å si -->
+                <div id="cart-quantity">0</div>
+                <img src="website_images/legocart.svg" alt="Handlevogn" />
+            </button>
         </header>
-    </div>
+        <!-- Resurseffektiv (Tar plass/ikke bærekraftig) -->
+         <!--  -->
+        <nav>
+            <a href="#">City</a>
+            <a href="#">Ninjago</a>
+            <a href="#">Castle & Knights</a>
+            <a href="#">Marine & Pirates</a>
+            <a href="#">Movie Characters</a>
+        </nav>
 
+        <main>
+            <h2>Ninjago</h2>
+            <div id="product-list"></div>
+        </main>
+        <section id="cart" class="hidden">
+            <table id="cart-items">
+                <tr>
+                    <td>Ingen varer i handlevognen enda</td>
+            </table>
+            <p>Total pris: <span id="total-price">0</span>NOK</p>
+        </section>
+    </div>
 </body>
 </html>
